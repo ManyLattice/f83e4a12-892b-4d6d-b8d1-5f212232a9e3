@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
-<meta name="theme-color" content="#1c120b">
+<meta name="theme-color" content="#542d17">
 <script>document.documentElement.className = 'on';</script>
 <style>
 @font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(fonts/cormorant-700-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -28,7 +28,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
 body{--panel:#24160d;--ink:#fbefdd;--sub:#e6cfae;--line:#a27c50;--accent:#f0b45a;--on:#2a1708;--track:#4a3320;--warm:#f0a24a;--steam:#cfe3ea;
-  background:#1c120b;font-family:Manrope,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;
+  background:#542d17;font-family:Manrope,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #stage{position:relative;width:100%;height:100dvh;overflow:hidden;touch-action:manipulation}
 #stage *{touch-action:manipulation}
@@ -49,41 +49,47 @@ p{font-size:16px;line-height:1.45;color:var(--sub);text-wrap:balance}
 #hud b{text-align:right;font-weight:800}
 #hud.low #steambar{box-shadow:0 0 0 2.5px var(--ink)}
 
-/* Cold patch: three layers over the painting. #game must not create a stacking context, otherwise the blend modes stop seeing the skin. */
-.cold{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;pointer-events:none;transition:opacity .9s ease-out,transform .9s ease-out,filter .9s ease-out}
-.cold.tint{mix-blend-mode:color;opacity:.7}
-.cold.shade{mix-blend-mode:multiply;opacity:.4}
-.cold.frost{opacity:.85}
-.cold.haze{border-radius:50%;background:radial-gradient(closest-side,rgba(214,236,255,.42),rgba(214,236,255,0));animation:haze 2.6s ease-in-out infinite alternate}
-.cold.in{animation:chill .6s ease-out}
-.cold.haze.in{animation:chill .6s ease-out,haze 2.6s ease-in-out .6s infinite alternate}
-.cold.melt{opacity:0;transform:scale(.55);filter:blur(5px)}
-.cold.haze.melt{animation:none;transform:translateY(-34px) scale(1.5)}
-@keyframes chill{from{opacity:0;transform:scale(.6)}}
-@keyframes haze{from{transform:translate(-4px,2px) scale(.9)}to{transform:translate(5px,-9px) scale(1.12)}}
-.spot{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:1}
+/* Cold patch drawn over the skin. No transform, opacity or z-index on the button: mix-blend would stop seeing the picture. */
+.cold{position:absolute;border:0;background:none;padding:0;border-radius:50%;cursor:pointer}
+.cold i,.cold svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
+.cold svg{overflow:visible;border-radius:0}
+.cold .tint{mix-blend-mode:color;transition:opacity var(--melt) ease-out}
+.cold .haze{mix-blend-mode:screen;transition:opacity var(--melt) ease-out;animation:breathe var(--pulse) ease-in-out infinite}
+.cold .ice{filter:drop-shadow(0 0 .6px rgba(200,235,255,.6))}
+.cold .ice g{transition:transform var(--melt) cubic-bezier(.5,0,.9,.6),opacity var(--melt) ease-in;transition-delay:var(--d)}
+.cold.in i,.cold.in svg{animation:coldin .5s ease-out}
+.cold.in .haze{animation:coldin .5s ease-out,breathe var(--pulse) ease-in-out .5s infinite}
+.cold.melt{pointer-events:none}
+.cold.melt .tint,.cold.melt .haze{opacity:0;animation:none}
+.cold.melt .ice g{transform:translate(var(--dx),26px) rotate(var(--rot));opacity:0}
+.cold .warm{background:radial-gradient(closest-side,rgba(236,92,70,.78),rgba(240,104,78,.42) 62%,transparent);mix-blend-mode:color;opacity:0}
+.cold.melt .warm{animation:flush calc(var(--melt) + 200ms) ease-out forwards}
+@keyframes flush{35%{opacity:1}100%{opacity:0}}
+@keyframes breathe{50%{transform:scale(1.07);opacity:.75}}
+@keyframes coldin{from{opacity:0}}
 
-/* Venik: comes down onto the back from above; the leaves hit the point (--x, --y). */
-#venik{position:absolute;z-index:4;width:210px;left:0;top:0;margin:-60px 0 0 -70px;pointer-events:none;opacity:0;transform-origin:92% 60%;will-change:transform,opacity}
-#venikShadow{position:absolute;z-index:3;width:130px;height:70px;margin:-35px 0 0 -65px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,14,0,.55),rgba(40,14,0,0));pointer-events:none;opacity:0}
+/* Venik seen from above: it comes down from the viewer onto the back. Rotation and scale go around the leaves, so they land on the hit point. */
+#venik{position:absolute;z-index:4;width:210px;left:0;top:0;margin:-59px 0 0 -80px;pointer-events:none;opacity:0;transform-origin:38% 50%;will-change:transform,opacity}
+#venikShadow{position:absolute;z-index:3;width:150px;height:90px;margin:-45px 0 0 -65px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,14,0,.55),rgba(40,14,0,0));pointer-events:none;opacity:0}
 #venik.swing{animation:strike .5s linear forwards}
 #venikShadow.swing{animation:shadow .5s linear forwards}
 @keyframes strike{
-  0%{opacity:0;transform:translateY(-150px) rotate(26deg) scale(1.3)}
-  12%{opacity:1;transform:translateY(-128px) rotate(28deg) scale(1.3);animation-timing-function:cubic-bezier(.55,0,1,.6)}
-  34%{opacity:1;transform:translateY(0) rotate(-3deg) scale(1)}
-  44%{opacity:1;transform:translateY(5px) rotate(-6deg) scale(1.05,.86)}
-  66%{opacity:1;transform:translateY(-8px) rotate(0) scale(1.02)}
-  100%{opacity:0;transform:translateY(-70px) rotate(14deg) scale(1.16)}
+  0%{opacity:0;transform:translate(46px,-34px) rotate(34deg) scale(1.6)}
+  12%{opacity:1;transform:translate(40px,-30px) rotate(36deg) scale(1.62);animation-timing-function:cubic-bezier(.55,0,1,.6)}
+  34%{opacity:1;transform:translate(0,0) rotate(16deg) scale(.96)}
+  44%{opacity:1;transform:translate(-3px,3px) rotate(12deg) scale(.92)}
+  66%{opacity:1;transform:translate(6px,-4px) rotate(18deg) scale(1.04)}
+  100%{opacity:0;transform:translate(34px,-26px) rotate(30deg) scale(1.4)}
 }
-@keyframes shadow{0%{opacity:0;transform:scale(1.7)}34%,46%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes shadow{0%{opacity:0;transform:translate(34px,46px) scale(1.5)}34%,46%{opacity:1;transform:translate(0,6px) scale(1)}100%{opacity:0;transform:translate(28px,38px) scale(1.4)}}
 
 .pill{position:absolute;z-index:5;padding:6px 14px;border-radius:18px;font-size:15px;font-weight:800;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.pill.slap{background:none;border:0;color:#fff6dc;font-size:22px;text-shadow:0 1px 2px #2a1004,0 0 8px rgba(42,16,4,.9)}
 .ring{position:absolute;z-index:2;width:98px;height:98px;margin:-49px 0 0 -49px;border:3px dashed #fff;border-radius:50%;box-shadow:0 0 0 2px #12344f,0 0 0 1500px rgba(20,10,4,.45);pointer-events:none}
-#catcher{position:absolute;inset:0;z-index:3}
+#catcher{position:absolute;inset:0}
 
 #ladle{z-index:6;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));height:68px;padding:0 20px 0 12px;display:flex;align-items:center;gap:10px;border-radius:34px;font:800 17px Manrope,sans-serif;cursor:pointer}
-#ladle img{width:78px}
+#ladle img{width:78px;height:auto}
 #ladle.call{background:#ffe3a3;color:#2a1708;border:3px solid #fff6dc;animation:call 1.2s ease-in-out infinite}
 @keyframes call{50%{box-shadow:0 0 0 12px rgba(255,227,163,.35)}}
 #toast{z-index:6;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));max-width:374px;width:max-content;transform:translateX(-50%);padding:10px 18px;font-size:15px;font-weight:700;text-align:center;border-radius:18px;pointer-events:none}
@@ -98,7 +104,7 @@ p{font-size:16px;line-height:1.45;color:var(--sub);text-wrap:balance}
 .hide,.on #final:not(.show){display:none!important}
 @media (prefers-reduced-motion:reduce){
   #venik.swing{animation:blink .5s steps(1) forwards}
-  #venikShadow.swing,.cold.haze,.cold.in,.cold.haze.in,#ladle.call{animation:none}
+  #venikShadow.swing,.cold .haze,.cold.in i,.cold.in svg,#ladle.call{animation:none}
 }
 @keyframes blink{0%{opacity:1}100%{opacity:0}}
 </style>
@@ -106,8 +112,10 @@ p{font-size:16px;line-height:1.45;color:var(--sub);text-wrap:balance}
 </head>
 <body>
 <main id="stage">
-  <img id="scene" src="images/scene.webp" alt="Парная: девушка в полотенце, видна спина">
+  <img id="scene" src="images/scene.webp" alt="Парная: девушка в полотенце лежит на полке, вид сверху">
   <canvas id="fx" class="js"></canvas>
+  <!-- #catcher and #game stay without z-index: a stacking context would stop the cold patches from blending with the picture -->
+  <div id="catcher" class="js hide"></div>
   <div id="game" class="js"></div>
   <div id="venikShadow" class="js"></div>
   <img id="venik" class="js" src="images/venik.webp" alt="">
@@ -136,7 +144,7 @@ const CONFIG = {
   startTitle: "Вика, спинка замёрзла",
   startText: "Прогоняй холод веником и не забывай поддавать пару",
   startCta: "Греть спинку",
-  hintSpot: "Тапни пятно - хлопнет веник",
+  hintSpot: "Тапни холодное пятно - хлопнет веник",
   hintLadle: "Пар тает - поддавай ковшом ↓",
   warmLabel: "Прогрев",
   steamLabel: "Пар",
@@ -168,12 +176,25 @@ const CONFIG = {
   spawnMs: 1700,
   stuckMs: 40000,
 
+
+  // Cold patch, the effect is drawn over the picture
+  cold: {
+    size: 76,             // diameter, pt; the whole circle is the touch target
+    mottle: .085,         // noise frequency of the blue
+    tint: "rgba(70,150,236,.95)",
+    haze: .08,
+    crystals: 34,         // ice needles along the edge
+    ice: "#f4fbff",
+    pulse: "2.4s",
+    meltMs: 700
+  },
+
   // Geometry of the picture, all in fractions of its width and height. A new picture needs only these numbers.
   image: [1206, 2142],
-  back: [[.22,.41],[.38,.39],[.62,.39],[.79,.41],[.75,.54],[.27,.54]],  // polygon where cold patches appear
-  hintAt: [.52,.45],
-  stove: [.83,.82], // where the steam rises from
-  spotGap: 92       // min distance between patch centres, px
+  back: [[.40,.40],[.55,.40],[.54,.49],[.53,.555],[.41,.555],[.40,.49]],  // polygon for patch centres: shoulder blades to towel
+  hintAt: [.52,.425],
+  stove: [.93,.73], // where the steam rises from
+  spotGap: 80       // min distance between patch centres, px
 };
 
 const $ = id => document.getElementById(id);
@@ -202,58 +223,60 @@ function place(el, frac, dy = 0) {
   el.style.left = x + 'px'; el.style.top = (y + dy) + 'px';
 }
 
-// Frost textures, drawn once: a ragged patch with rime along its edge
-const SIZE = 224;
-function noise(seed) {
-  const N = 64, g = new Float32Array(N * N);
-  let s = seed;
-  for (let i = 0; i < g.length; i++) g[i] = (s = s * 16807 % 2147483647) / 2147483647;
-  const v = (x, y) => g[((y & 63) * N) + (x & 63)];
-  return (x, y) => {
-    const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, w = y - yi;
-    const a = u * u * (3 - 2 * u), b = w * w * (3 - 2 * w);
-    return (v(xi, yi) * (1 - a) + v(xi + 1, yi) * a) * (1 - b) + (v(xi, yi + 1) * (1 - a) + v(xi + 1, yi + 1) * a) * b;
-  };
-}
-const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-function texture(seed) {
-  const n = noise(seed), layers = [0, 1, 2].map(() => new ImageData(SIZE, SIZE));
-  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
-    const dx = x / SIZE * 2 - 1, dy = y / SIZE * 2 - 1;
-    const ragged = (n(x / 26, y / 26) - .5) * .36 + (n(x / 9 + 17, y / 9 + 5) - .5) * .16;
-    const r = Math.hypot(dx, dy * 1.12) + ragged;
-    const body = 1 - smooth(.46, .92, r);
-    const rim = smooth(.34, .62, r) * (1 - smooth(.66, .9, r));
-    const grain = smooth(.52, .82, n(x / 3.2, y / 3.2) * .6 + n(x / 1.4 + 31, y / 1.4) * .4);
-    const vein = Math.pow(1 - Math.abs(n(x / 11 + 40, y / 11 + 9) * 2 - 1), 7);
-    const frost = Math.min(1, rim * (grain * 1.15 + vein * .8) + body * grain * .12);
-    const i = (y * SIZE + x) * 4;
-    layers[0].data.set([96, 150, 205, body * (.62 + rim * .38) * 255], i);
-    layers[1].data.set([150, 178, 214, body * 255], i);
-    layers[2].data.set([236, 247, 255, Math.min(1, frost + body * .03) * 255], i);
+// Ragged outline: the radius wobbles with the angle, so the patch reads as an area, not a badge
+function blob(R) {
+  const f = [Math.random() * 7, Math.random() * 7, Math.random() * 7], pts = [];
+  for (let k = 0; k < 56; k++) {
+    const a = k / 56 * Math.PI * 2;
+    const r = R * (1 + .09 * Math.sin(3 * a + f[0]) + .06 * Math.sin(5 * a + f[1]) + .04 * Math.sin(8 * a + f[2]));
+    pts.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r, r, a]);
   }
-  return layers.map(d => {
-    const c = document.createElement('canvas'); c.width = c.height = SIZE;
-    c.getContext('2d').putImageData(d, 0, 0); return c;
-  });
+  return { pts, d: 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z' };
 }
-let textures;
-function layer(cls, frac, src, fresh) {
-  const e = document.createElement(src ? 'canvas' : 'div');
-  e.className = 'cold ' + cls + (fresh ? ' in' : '');
-  if (src) { e.width = e.height = SIZE; e.getContext('2d').drawImage(src, 0, 0); }
-  e.dataset.at = frac; place(e, frac); $('game').appendChild(e);
-  return e;
+// Ice: branching needles grow inwards from the edge, plus grains; each group falls with its own delay on melting
+function ice(B) {
+  const C = CONFIG.cold, rnd = Math.random;
+  let g = '';
+  const group = body => `<g style="--d:${(rnd() * 200) | 0}ms;--dx:${((rnd() - .5) * 22).toFixed(1)}px;--rot:${((rnd() - .5) * 90) | 0}deg">${body}</g>`;
+  const seg = (x, y, a, l, w, o) => `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l).toFixed(1)}" stroke-width="${w.toFixed(2)}" opacity="${o.toFixed(2)}"/>`;
+  const edge = (min, spread) => {
+    const p = B.pts[(rnd() * B.pts.length) | 0], k = min + rnd() * spread;
+    return [50 + (p[0] - 50) * k, 50 + (p[1] - 50) * k, p[3]];
+  };
+  for (let k = 0; k < C.crystals; k++) {
+    const [x, y, angle] = edge(.86, .2);
+    const a = angle + Math.PI + (rnd() - .5) * .9, L = 3 + rnd() * rnd() * 12, w = .5 + rnd() * .7, o = .45 + rnd() * .5;
+    let body = seg(x, y, a, L, w, o);
+    const branches = L > 6 ? 2 + (rnd() * 2 | 0) : 1;
+    for (let j = 1; j <= branches; j++) {
+      const t = j / (branches + 1), bx = x + Math.cos(a) * L * t, by = y + Math.sin(a) * L * t, s = (j % 2 ? 1 : -1) * (.9 + rnd() * .3);
+      body += seg(bx, by, a + s, L * (.25 + rnd() * .25), w * .8, o * .9);
+      if (rnd() < .6) body += seg(bx, by, a - s, L * (.2 + rnd() * .2), w * .7, o * .8);
+    }
+    g += group(body);
+  }
+  for (let k = 0; k < C.crystals * 1.6; k++) {
+    const [x, y] = edge(.78, .3);
+    g += group(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.3 + rnd() * .8).toFixed(2)}" opacity="${(.4 + rnd() * .5).toFixed(2)}" stroke="none"/>`);
+  }
+  return `<svg class="ice" viewBox="0 0 100 100" aria-hidden="true"><g fill="${C.ice}" stroke="${C.ice}" stroke-linecap="round">${g}</g></svg>`;
 }
+let coldN = 0;
 function addSpot(frac) {
-  textures ||= [11, 97, 233, 571].map(texture);
-  const t = textures[Math.random() * textures.length | 0];
-  const parts = [layer('tint', frac, t[0], true), layer('shade', frac, t[1], true), layer('frost', frac, t[2], true), layer('haze', frac, null, true)];
-  parts.forEach(p => p.addEventListener('animationend', ev => { if (ev.animationName === 'chill') p.classList.remove('in'); }));
-  const b = document.createElement('button');
-  b.className = 'spot'; b.setAttribute('aria-label', 'Холодное пятно');
+  const C = CONFIG.cold, b = document.createElement('button'), B = blob(41), id = 'cold' + (++coldN);
+  b.className = 'cold in';
+  b.setAttribute('aria-label', 'Холодное место на спине');
+  b.style.cssText = `width:${C.size}px;height:${C.size}px;margin:${-C.size / 2}px 0 0 ${-C.size / 2}px;--pulse:${C.pulse};--melt:${C.meltMs}ms`;
+  const wide = 'x="-30%" y="-30%" width="160%" height="160%"';
+  b.innerHTML = `<svg class="tint" viewBox="0 0 100 100"><filter id="${id}" ${wide}><feGaussianBlur stdDeviation="7"/></filter>`
+    + `<filter id="${id}m" ${wide}><feTurbulence type="fractalNoise" baseFrequency="${C.mottle}" numOctaves="2" seed="${(Math.random() * 99) | 0}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.25 1.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feGaussianBlur in="t" stdDeviation="4.5"/></filter>`
+    + `<path d="${B.d}" fill="${C.tint}" filter="url(#${id}m)"/></svg>`
+    + `<i class="warm"></i>`
+    + `<svg class="haze" viewBox="0 0 100 100"><path d="${B.d}" fill="rgba(232,246,255,${C.haze})" stroke="rgba(244,251,255,.32)" stroke-width="5" filter="url(#${id})"/></svg>`
+    + ice(B);
+  b.frac = frac;
   b.dataset.at = frac; place(b, frac);
-  b.parts = parts; b.frac = frac;
+  b.addEventListener('animationend', ev => { if (ev.animationName === 'coldin') b.classList.remove('in'); });
   b.addEventListener('pointerdown', () => hit(b));
   b.addEventListener('click', ev => { if (!ev.detail) hit(b); });
   $('game').appendChild(b);
@@ -269,20 +292,22 @@ function inside([x, y], poly) {
   return r;
 }
 function spawn() {
-  const used = [...document.querySelectorAll('.spot')].map(b => b.frac);
+  const used = [...document.querySelectorAll('.cold:not([data-hit])')].map(b => b.frac);
   if (used.length >= CONFIG.maxSpots) return;
-  if (last) used.push(last);
   const xs = CONFIG.back.map(p => p[0]), ys = CONFIG.back.map(p => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  for (let i = 0; i < 200; i++) {
-    const p = [x0 + Math.random() * (x1 - x0), y0 + Math.random() * (y1 - y0)];
-    const [px, py] = at(p);
-    if (inside(p, CONFIG.back) && used.every(u => { const [ux, uy] = at(u); return Math.hypot(px - ux, py - uy) >= CONFIG.spotGap; })) return addSpot(p);
+  // first keep away from the last hit too; the back is narrow, so give that up if nothing fits
+  for (const avoid of last ? [[...used, last], used] : [used]) {
+    for (let i = 0; i < 200; i++) {
+      const p = [x0 + Math.random() * (x1 - x0), y0 + Math.random() * (y1 - y0)];
+      const [px, py] = at(p);
+      if (inside(p, CONFIG.back) && avoid.every(u => { const [ux, uy] = at(u); return Math.hypot(px - ux, py - uy) >= CONFIG.spotGap; })) return addSpot(p);
+    }
   }
 }
 
-function pill(text, x, y, keep) {
-  const d = document.createElement('div'); d.className = 'pill'; d.textContent = text;
+function pill(text, x, y, keep, cls = '') {
+  const d = document.createElement('div'); d.className = 'pill ' + cls; d.textContent = text;
   d.style.left = x + 'px'; d.style.top = y + 'px';
   (keep ? $('over') : $('stage')).appendChild(d);
   if (!keep) setTimeout(() => d.remove(), 650);
@@ -298,23 +323,22 @@ function swing(x, y) {
   }
 }
 function hit(b) {
-  if (done || b.hit) return;
+  if (done || b.dataset.hit) return;
   if (!running) go();
   if (steam <= 0) { toast(CONFIG.zero); return; }
-  b.hit = true; last = b.frac;
+  b.dataset.hit = 1; last = b.frac;
   const [x, y] = at(b.frac);
   swing(x, y);
   hits++; lastProgress = performance.now(); show('skip', false);
-  b.classList.remove('spot'); b.style.display = 'none';
   // the patch starts to melt when the leaves land
   setTimeout(() => {
-    b.parts.forEach(p => { p.classList.remove('in'); void p.offsetWidth; p.classList.add('melt'); });
+    b.classList.remove('in'); b.classList.add('melt');
     for (let i = 0; i < 11; i++) leaves.push({ x, y, vx: Math.cos(i * .57) * (70 + i * 11), vy: Math.sin(i * .57) * 80 - 70, r: i, life: .8 });
     for (let i = 0; i < 4; i++) puffs.push({ x: x + (Math.random() - .5) * 40, y, vx: (Math.random() - .5) * 24, vy: -30 - Math.random() * 30, r: 14, life: .6, d: .6, a: .3 });
-    if (!done) pill(CONFIG.hit, x, y - 78);
+    if (!done) pill(CONFIG.hit, x + 66, y - 62, false, 'slap');
     navigator.vibrate && navigator.vibrate(12);
   }, 170);
-  setTimeout(() => { b.parts.forEach(p => p.remove()); b.remove(); }, 1150);
+  setTimeout(() => b.remove(), 170 + CONFIG.cold.meltMs + 220);
   if (hits === CONFIG.goal - 2) toast(CONFIG.almost);
   hud();
   if (hits >= CONFIG.goal) { running = false; done = true; setTimeout(final, 900); }
@@ -380,30 +404,30 @@ function hint() {
   if (started) return;
   started = true;
   lastProgress = performance.now();
-  $('over').innerHTML = '<div id="catcher"></div>';
+  $('over').innerHTML = '';
+  show('catcher');
   show('hud'); show('ladle'); hud();
   const [x, y] = at(CONFIG.hintAt);
   const ring = document.createElement('div'); ring.className = 'ring';
   ring.dataset.at = CONFIG.hintAt; place(ring, CONFIG.hintAt);
   $('over').appendChild(ring);
-  const spot = addSpot(CONFIG.hintAt);
-  spot.style.zIndex = 4;
+  addSpot(CONFIG.hintAt);
   pill(CONFIG.hintSpot, W / 2, y + 92, true);
   pill(CONFIG.hintLadle, W / 2, H - 110, true);
-  $('catcher').addEventListener('click', go);
 }
 function go() {
   if (running || done) return;
-  $('over').innerHTML = '';
+  $('over').innerHTML = ''; show('catcher', false);
   running = true; lastSpawn = lastProgress = performance.now();
 }
 function final() {
   running = false; done = true;
   $('game').innerHTML = ''; $('over').innerHTML = '';
-  ['hud', 'ladle', 'toast', 'skip'].forEach(i => show(i, false));
+  ['hud', 'ladle', 'toast', 'skip', 'catcher'].forEach(i => show(i, false));
   $('final').classList.add('show');
   puff(30, true);
 }
+$('catcher').onclick = go;
 $('ladle').onclick = () => { if (!running) go(); steam = 100; puff(40, true); toast(CONFIG.puff); hud(); };
 $('skip').onclick = final;
 $('cta').addEventListener('click', () => setTimeout(() => { $('final').classList.remove('show'); show('sent'); }, 300));
@@ -413,7 +437,6 @@ resize();
 new ResizeObserver(resize).observe($('stage'));
 startScreen();
 requestAnimationFrame(loop);
-setTimeout(() => textures ||= [11, 97, 233, 571].map(texture), 300);
 </script>
 </body>
 </html>
