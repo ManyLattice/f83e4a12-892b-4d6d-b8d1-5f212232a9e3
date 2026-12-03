@@ -11,9 +11,10 @@
 <meta property="og:image" content="https://manylattice.github.io/f83e4a12-892b-4d6d-b8d1-5f212232a9e3/covers/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="theme-color" content="#123436">
+<meta name="theme-color" content="#202C29">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -25,8 +26,7 @@
   <a class="newest" href="#banya-date">К самому новому</a>
 </header>
 <svg class="road" viewBox="0 0 1440 900" aria-hidden="true">
-  <path class="route" d="M192 258 C340 258 380 298 542 298 S750 258 892 258 S1100 298 1242 298 C1440 300 1440 656 1242 656 S1050 616 892 616 S690 656 542 656 S340 616 192 616"/>
-  <path d="M-7 -9L7 0L-7 9" transform="translate(367 278) rotate(7)"/><path d="M-7 -9L7 0L-7 9" transform="translate(717 278) rotate(-7)"/><path d="M-7 -9L7 0L-7 9" transform="translate(1067 278) rotate(7)"/><path d="M-7 -9L7 0L-7 9" transform="translate(1391 477) rotate(90)"/><path d="M-7 -9L7 0L-7 9" transform="translate(1067 636) rotate(187)"/><path d="M-7 -9L7 0L-7 9" transform="translate(717 636) rotate(173)"/><path d="M-7 -9L7 0L-7 9" transform="translate(367 636) rotate(187)"/>
+  <path d="M192 258 C340 258 380 298 542 298 S750 258 892 258 S1100 298 1242 298 C1440 300 1440 656 1242 656 S1050 616 892 616 S690 656 542 656 S340 616 192 616"/>
 </svg>
 <ol>
   <li style="--x:60;--y:138" id="moto-date">
@@ -109,10 +109,8 @@ if (CONFIG.banyaLocked) {
   const li = document.getElementById('banya-date'), a = li.querySelector('a');
   li.classList.add('locked');
   a.removeAttribute('href');
-  li.querySelector('.go').textContent = 'Скоро';
   li.querySelector('.name').textContent = 'Что-то тёплое';
   li.querySelector('.sub').textContent = 'Скоро открою';
-  a.insertAdjacentHTML('beforeend', '<span class="tag">Скоро</span>');
   document.querySelector('.newest').href = '#table-date';
 }
 </script>

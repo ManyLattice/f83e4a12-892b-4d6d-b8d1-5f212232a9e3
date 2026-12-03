@@ -1,0 +1,18 @@
+/* Общая основа главной и «Разворота»: тёмная матовая поверхность и янтарный свет */
+:root {
+  --bg: #202C29;
+  --ink: #F4ECDD;
+  --ink-soft: #CDD2C6;
+  --accent: #E2C58C;
+  --route: #C4A66E;
+  --rim: #E9DFC9;
+  --shadow: 0 3px 5px rgba(0, 0, 0, .35), 0 18px 36px -8px rgba(0, 0, 0, .55);
+  --shadow-big: 0 6px 12px rgba(0, 0, 0, .4), 0 44px 90px -12px rgba(0, 0, 0, .7);
+  --light: radial-gradient(85% 75% at 14% 2%, rgba(176, 142, 70, .34), rgba(176, 142, 70, 0) 66%), radial-gradient(130% 120% at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(7, 12, 11, .42));
+  --grain: url(images/grain.png);
+}
+html { background: var(--bg); }
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.backdrop::before, .backdrop::after { content: ""; position: absolute; inset: 0; }
+.backdrop::before { background: var(--light); }
+.backdrop::after { background: var(--grain) 0 0 / 160px repeat; }
