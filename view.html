@@ -83,11 +83,11 @@ function show([, date, title, line, , tint]) {
   link(LIST.slice(here + 1).find(sent), 'Позже');
 
   const fit = () => {
-    const k = Math.min((innerHeight - 80) / 714, (innerWidth - 360) / 402);
+    const k = Math.min((document.body.clientHeight - 80) / 714, (document.body.clientWidth - 360) / 402);
     document.documentElement.style.setProperty('--k', k);
   };
-  fit();
-  addEventListener('resize', fit);
+  // iPad Safari can shrink the page (tab bar) without a resize event
+  new ResizeObserver(fit).observe(document.body);
 
   const frame = $('iframe');
   frame.title = title;
