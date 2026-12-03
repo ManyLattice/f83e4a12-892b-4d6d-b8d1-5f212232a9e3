@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вика, это тебе</title>
+
+<!-- Open Graph: absolute URL, Telegram ignores relative paths. The picture has no girl and no text. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Вика, это тебе">
+<meta property="og:description" content="Загляни, тут тепло">
+<meta property="og:image" content="https://manylattice.github.io/f83e4a12-892b-4d6d-b8d1-5f212232a9e3/images/og.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="theme-color" content="#1c120b">
+<script>document.documentElement.className = 'on';</script>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(fonts/cormorant-700-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(fonts/cormorant-700-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Manrope";font-weight:500;font-display:swap;src:url(fonts/manrope-500-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:500;font-display:swap;src:url(fonts/manrope-500-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2193}
+@font-face{font-family:"Manrope";font-weight:700;font-display:swap;src:url(fonts/manrope-700-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:700;font-display:swap;src:url(fonts/manrope-700-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2193}
+@font-face{font-family:"Manrope";font-weight:800;font-display:swap;src:url(fonts/manrope-800-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:800;font-display:swap;src:url(fonts/manrope-800-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2193}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{--panel:#24160d;--ink:#fbefdd;--sub:#e6cfae;--line:#a27c50;--accent:#f0b45a;--on:#2a1708;--track:#4a3320;--warm:#f0a24a;--steam:#cfe3ea;
+  background:#1c120b;font-family:Manrope,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage{position:relative;width:100%;height:100dvh;overflow:hidden;touch-action:manipulation}
+#stage *{touch-action:manipulation}
+#scene,#fx{position:absolute;inset:0;width:100%;height:100%}
+#scene{object-fit:cover}
+#fx{pointer-events:none}
+.abs{position:absolute}
+.panel{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(20,8,0,.35)}
+h1,.place{font-family:"Cormorant Garamond",serif;font-weight:700;text-wrap:balance}
+h1{font-size:34px;line-height:1.08}
+p{font-size:16px;line-height:1.45;color:var(--sub);text-wrap:balance}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:28px;background:var(--accent);color:var(--on);font:800 18px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+
+#hud{z-index:6;left:14px;right:14px;top:12px;padding:12px 16px;display:grid;grid-template-columns:70px 1fr 62px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--track);box-shadow:0 0 0 1.5px var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--warm)}
+#steambar i{background:var(--steam)}
+#hud b{text-align:right;font-weight:800}
+#hud.low #steambar{box-shadow:0 0 0 2.5px var(--ink)}
+
+/* Cold patch: three layers over the painting. #game must not create a stacking context, otherwise the blend modes stop seeing the skin. */
+.cold{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;pointer-events:none;transition:opacity .9s ease-out,transform .9s ease-out,filter .9s ease-out}
+.cold.tint{mix-blend-mode:color;opacity:.7}
+.cold.shade{mix-blend-mode:multiply;opacity:.4}
+.cold.frost{opacity:.85}
+.cold.haze{border-radius:50%;background:radial-gradient(closest-side,rgba(214,236,255,.42),rgba(214,236,255,0));animation:haze 2.6s ease-in-out infinite alternate}
+.cold.in{animation:chill .6s ease-out}
+.cold.haze.in{animation:chill .6s ease-out,haze 2.6s ease-in-out .6s infinite alternate}
+.cold.melt{opacity:0;transform:scale(.55);filter:blur(5px)}
+.cold.haze.melt{animation:none;transform:translateY(-34px) scale(1.5)}
+@keyframes chill{from{opacity:0;transform:scale(.6)}}
+@keyframes haze{from{transform:translate(-4px,2px) scale(.9)}to{transform:translate(5px,-9px) scale(1.12)}}
+.spot{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:1}
+
+/* Venik: comes down onto the back from above; the leaves hit the point (--x, --y). */
+#venik{position:absolute;z-index:4;width:210px;left:0;top:0;margin:-60px 0 0 -70px;pointer-events:none;opacity:0;transform-origin:92% 60%;will-change:transform,opacity}
+#venikShadow{position:absolute;z-index:3;width:130px;height:70px;margin:-35px 0 0 -65px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,14,0,.55),rgba(40,14,0,0));pointer-events:none;opacity:0}
+#venik.swing{animation:strike .5s linear forwards}
+#venikShadow.swing{animation:shadow .5s linear forwards}
+@keyframes strike{
+  0%{opacity:0;transform:translateY(-150px) rotate(26deg) scale(1.3)}
+  12%{opacity:1;transform:translateY(-128px) rotate(28deg) scale(1.3);animation-timing-function:cubic-bezier(.55,0,1,.6)}
+  34%{opacity:1;transform:translateY(0) rotate(-3deg) scale(1)}
+  44%{opacity:1;transform:translateY(5px) rotate(-6deg) scale(1.05,.86)}
+  66%{opacity:1;transform:translateY(-8px) rotate(0) scale(1.02)}
+  100%{opacity:0;transform:translateY(-70px) rotate(14deg) scale(1.16)}
+}
+@keyframes shadow{0%{opacity:0;transform:scale(1.7)}34%,46%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+
+.pill{position:absolute;z-index:5;padding:6px 14px;border-radius:18px;font-size:15px;font-weight:800;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.ring{position:absolute;z-index:2;width:98px;height:98px;margin:-49px 0 0 -49px;border:3px dashed #fff;border-radius:50%;box-shadow:0 0 0 2px #12344f,0 0 0 1500px rgba(20,10,4,.45);pointer-events:none}
+#catcher{position:absolute;inset:0;z-index:3}
+
+#ladle{z-index:6;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));height:68px;padding:0 20px 0 12px;display:flex;align-items:center;gap:10px;border-radius:34px;font:800 17px Manrope,sans-serif;cursor:pointer}
+#ladle img{width:78px}
+#ladle.call{background:#ffe3a3;color:#2a1708;border:3px solid #fff6dc;animation:call 1.2s ease-in-out infinite}
+@keyframes call{50%{box-shadow:0 0 0 12px rgba(255,227,163,.35)}}
+#toast{z-index:6;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));max-width:374px;width:max-content;transform:translateX(-50%);padding:10px 18px;font-size:15px;font-weight:700;text-align:center;border-radius:18px;pointer-events:none}
+#skip{z-index:6;right:14px;top:106px;height:48px;padding:0 14px;font:700 14px Manrope,sans-serif;text-decoration:underline;border-radius:24px;cursor:pointer}
+
+.sheet{z-index:7;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));padding:22px 20px 18px;text-align:center;display:flex;flex-direction:column;gap:12px}
+.place{font-size:40px;line-height:1.05}
+.soon{align-self:center;padding:4px 18px;border-radius:16px;border:1.5px solid var(--line);font-weight:800;font-size:15px}
+.surprise{border-top:1.5px dashed var(--line);border-bottom:1.5px dashed var(--line);padding:10px 0;font-size:16px;font-weight:700}
+.surprise small{display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+
+.hide,.on #final:not(.show){display:none!important}
+@media (prefers-reduced-motion:reduce){
+  #venik.swing{animation:blink .5s steps(1) forwards}
+  #venikShadow.swing,.cold.haze,.cold.in,.cold.haze.in,#ladle.call{animation:none}
+}
+@keyframes blink{0%{opacity:1}100%{opacity:0}}
+</style>
+<noscript><style>.js{display:none!important}.on #final{display:flex!important}</style></noscript>
+</head>
+<body>
+<main id="stage">
+  <img id="scene" src="images/scene.webp" alt="Парная: девушка в полотенце, видна спина">
+  <canvas id="fx" class="js"></canvas>
+  <div id="game" class="js"></div>
+  <div id="venikShadow" class="js"></div>
+  <img id="venik" class="js" src="images/venik.webp" alt="">
+  <div id="over" class="js"></div>
+  <div id="hud" class="abs panel js hide">
+    <span data-t="warmLabel"></span><div class="bar" role="progressbar" aria-label="Прогрев"><i id="warm"></i></div><b id="warmv"></b>
+    <span data-t="steamLabel"></span><div class="bar" id="steambar" role="progressbar" aria-label="Пар"><i id="steam"></i></div><b id="steamv"></b>
+  </div>
+  <button id="ladle" class="abs panel js hide"><img src="images/ladle.webp" alt=""><span data-t="ladle"></span></button>
+  <div id="toast" class="abs panel js hide" role="status"></div>
+  <button id="skip" class="abs panel js hide" data-t="skip"></button>
+  <!-- The final stays in the markup so that without JS the page shows the invitation at once -->
+  <section id="final" class="abs panel sheet">
+    <h1 data-t="finalTitle">Вика, идём париться</h1>
+    <div class="place" data-t="place">Орловские бани</div>
+    <div class="soon" data-t="when">Скоро</div>
+    <div class="surprise"><small data-t="surpriseLabel">А потом сюрприз</small><span data-t="surprise">После бани - ужин</span></div>
+    <a class="btn" id="cta" data-t="cta" href="https://t.me/ManyLattice?text=%D0%AF%20%D0%BF%D1%80%D0%B8%D0%B4%D1%83%20%F0%9F%8C%BF">Я приду</a>
+  </section>
+  <section id="sent" class="abs panel sheet js hide">
+    <h1 data-t="sentTitle"></h1><p data-t="sentText"></p><a class="btn" id="again" data-t="again"></a>
+  </section>
+</main>
+<script>
+const CONFIG = {
+  startTitle: "Вика, спинка замёрзла",
+  startText: "Прогоняй холод веником и не забывай поддавать пару",
+  startCta: "Греть спинку",
+  hintSpot: "Тапни пятно - хлопнет веник",
+  hintLadle: "Пар тает - поддавай ковшом ↓",
+  warmLabel: "Прогрев",
+  steamLabel: "Пар",
+  steamOk: "Хватает",
+  steamLow: "Мало",
+  steamZero: "Остыл",
+  ladle: "Поддать пару",
+  hit: "Хлоп!",
+  low: "Пар на исходе, поддай",
+  zero: "Без пара холод не уходит",
+  puff: "Ух, хорошо пошла!",
+  almost: "Ещё чуть-чуть",
+  skip: "Сразу к приглашению",
+  finalTitle: "Вика, идём париться",
+  place: "Орловские бани",
+  when: "Скоро",
+  surpriseLabel: "А потом сюрприз",
+  surprise: "После бани - ужин",
+  cta: "Я приду",
+  reply: "Я приду 🌿",
+  sentTitle: "Жду тебя в парной",
+  sentText: "Осталось нажать «Отправить» в Telegram",
+  again: "Открыть Telegram",
+  telegram: "ManyLattice",
+  goal: 14,
+  steamDrop: 7,     // % of steam per second
+  lowAt: 30,
+  maxSpots: 2,
+  spawnMs: 1700,
+  stuckMs: 40000,
+
+  // Geometry of the picture, all in fractions of its width and height. A new picture needs only these numbers.
+  image: [1206, 2142],
+  back: [[.22,.41],[.38,.39],[.62,.39],[.79,.41],[.75,.54],[.27,.54]],  // polygon where cold patches appear
+  hintAt: [.52,.45],
+  stove: [.83,.82], // where the steam rises from
+  spotGap: 92       // min distance between patch centres, px
+};
+
+const $ = id => document.getElementById(id);
+const show = (id, on = true) => $(id).classList.toggle('hide', !on);
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = CONFIG[e.dataset.t]);
+$('cta').href = $('again').href = `https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(CONFIG.reply)}`;
+
+let W = 402, H = 714, hits = 0, steam = 100, running = false, done = false, started = false;
+let lastProgress = performance.now(), lastSpawn = 0, prev = 0, toastT, amb = 0, last = null;
+const puffs = [], leaves = [];
+
+// object-fit: cover mapping from picture fractions to screen px
+function at([fx, fy]) {
+  const [iw, ih] = CONFIG.image, s = Math.max(W / iw, H / ih);
+  return [(W - iw * s) / 2 + fx * iw * s, (H - ih * s) / 2 + fy * ih * s];
+}
+
+const cv = $('fx'), cx = cv.getContext('2d');
+function resize() {
+  W = $('stage').clientWidth; H = $('stage').clientHeight;
+  cv.width = W * 2; cv.height = H * 2; cx.setTransform(2, 0, 0, 2, 0, 0);
+  document.querySelectorAll('[data-at]').forEach(e => place(e, e.dataset.at.split(',').map(Number)));
+}
+function place(el, frac, dy = 0) {
+  const [x, y] = at(frac);
+  el.style.left = x + 'px'; el.style.top = (y + dy) + 'px';
+}
+
+// Frost textures, drawn once: a ragged patch with rime along its edge
+const SIZE = 224;
+function noise(seed) {
+  const N = 64, g = new Float32Array(N * N);
+  let s = seed;
+  for (let i = 0; i < g.length; i++) g[i] = (s = s * 16807 % 2147483647) / 2147483647;
+  const v = (x, y) => g[((y & 63) * N) + (x & 63)];
+  return (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, w = y - yi;
+    const a = u * u * (3 - 2 * u), b = w * w * (3 - 2 * w);
+    return (v(xi, yi) * (1 - a) + v(xi + 1, yi) * a) * (1 - b) + (v(xi, yi + 1) * (1 - a) + v(xi + 1, yi + 1) * a) * b;
+  };
+}
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function texture(seed) {
+  const n = noise(seed), layers = [0, 1, 2].map(() => new ImageData(SIZE, SIZE));
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+    const dx = x / SIZE * 2 - 1, dy = y / SIZE * 2 - 1;
+    const ragged = (n(x / 26, y / 26) - .5) * .36 + (n(x / 9 + 17, y / 9 + 5) - .5) * .16;
+    const r = Math.hypot(dx, dy * 1.12) + ragged;
+    const body = 1 - smooth(.46, .92, r);
+    const rim = smooth(.34, .62, r) * (1 - smooth(.66, .9, r));
+    const grain = smooth(.52, .82, n(x / 3.2, y / 3.2) * .6 + n(x / 1.4 + 31, y / 1.4) * .4);
+    const vein = Math.pow(1 - Math.abs(n(x / 11 + 40, y / 11 + 9) * 2 - 1), 7);
+    const frost = Math.min(1, rim * (grain * 1.15 + vein * .8) + body * grain * .12);
+    const i = (y * SIZE + x) * 4;
+    layers[0].data.set([96, 150, 205, body * (.62 + rim * .38) * 255], i);
+    layers[1].data.set([150, 178, 214, body * 255], i);
+    layers[2].data.set([236, 247, 255, Math.min(1, frost + body * .03) * 255], i);
+  }
+  return layers.map(d => {
+    const c = document.createElement('canvas'); c.width = c.height = SIZE;
+    c.getContext('2d').putImageData(d, 0, 0); return c;
+  });
+}
+let textures;
+function layer(cls, frac, src, fresh) {
+  const e = document.createElement(src ? 'canvas' : 'div');
+  e.className = 'cold ' + cls + (fresh ? ' in' : '');
+  if (src) { e.width = e.height = SIZE; e.getContext('2d').drawImage(src, 0, 0); }
+  e.dataset.at = frac; place(e, frac); $('game').appendChild(e);
+  return e;
+}
+function addSpot(frac) {
+  textures ||= [11, 97, 233, 571].map(texture);
+  const t = textures[Math.random() * textures.length | 0];
+  const parts = [layer('tint', frac, t[0], true), layer('shade', frac, t[1], true), layer('frost', frac, t[2], true), layer('haze', frac, null, true)];
+  parts.forEach(p => p.addEventListener('animationend', ev => { if (ev.animationName === 'chill') p.classList.remove('in'); }));
+  const b = document.createElement('button');
+  b.className = 'spot'; b.setAttribute('aria-label', 'Холодное пятно');
+  b.dataset.at = frac; place(b, frac);
+  b.parts = parts; b.frac = frac;
+  b.addEventListener('pointerdown', () => hit(b));
+  b.addEventListener('click', ev => { if (!ev.detail) hit(b); });
+  $('game').appendChild(b);
+  return b;
+}
+
+function inside([x, y], poly) {
+  let r = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [ax, ay] = poly[i], [bx, by] = poly[j];
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) r = !r;
+  }
+  return r;
+}
+function spawn() {
+  const used = [...document.querySelectorAll('.spot')].map(b => b.frac);
+  if (used.length >= CONFIG.maxSpots) return;
+  if (last) used.push(last);
+  const xs = CONFIG.back.map(p => p[0]), ys = CONFIG.back.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  for (let i = 0; i < 200; i++) {
+    const p = [x0 + Math.random() * (x1 - x0), y0 + Math.random() * (y1 - y0)];
+    const [px, py] = at(p);
+    if (inside(p, CONFIG.back) && used.every(u => { const [ux, uy] = at(u); return Math.hypot(px - ux, py - uy) >= CONFIG.spotGap; })) return addSpot(p);
+  }
+}
+
+function pill(text, x, y, keep) {
+  const d = document.createElement('div'); d.className = 'pill'; d.textContent = text;
+  d.style.left = x + 'px'; d.style.top = y + 'px';
+  (keep ? $('over') : $('stage')).appendChild(d);
+  if (!keep) setTimeout(() => d.remove(), 650);
+}
+function toast(text) {
+  $('toast').textContent = text; show('toast'); clearTimeout(toastT);
+  toastT = setTimeout(() => show('toast', false), 1800);
+}
+function swing(x, y) {
+  for (const id of ['venik', 'venikShadow']) {
+    const v = $(id); v.classList.remove('swing'); void v.offsetWidth;
+    v.style.left = x + 'px'; v.style.top = y + 'px'; v.classList.add('swing');
+  }
+}
+function hit(b) {
+  if (done || b.hit) return;
+  if (!running) go();
+  if (steam <= 0) { toast(CONFIG.zero); return; }
+  b.hit = true; last = b.frac;
+  const [x, y] = at(b.frac);
+  swing(x, y);
+  hits++; lastProgress = performance.now(); show('skip', false);
+  b.classList.remove('spot'); b.style.display = 'none';
+  // the patch starts to melt when the leaves land
+  setTimeout(() => {
+    b.parts.forEach(p => { p.classList.remove('in'); void p.offsetWidth; p.classList.add('melt'); });
+    for (let i = 0; i < 11; i++) leaves.push({ x, y, vx: Math.cos(i * .57) * (70 + i * 11), vy: Math.sin(i * .57) * 80 - 70, r: i, life: .8 });
+    for (let i = 0; i < 4; i++) puffs.push({ x: x + (Math.random() - .5) * 40, y, vx: (Math.random() - .5) * 24, vy: -30 - Math.random() * 30, r: 14, life: .6, d: .6, a: .3 });
+    if (!done) pill(CONFIG.hit, x, y - 78);
+    navigator.vibrate && navigator.vibrate(12);
+  }, 170);
+  setTimeout(() => { b.parts.forEach(p => p.remove()); b.remove(); }, 1150);
+  if (hits === CONFIG.goal - 2) toast(CONFIG.almost);
+  hud();
+  if (hits >= CONFIG.goal) { running = false; done = true; setTimeout(final, 900); }
+}
+function hud() {
+  $('warm').style.width = Math.min(100, hits / CONFIG.goal * 100) + '%';
+  $('warmv').textContent = `${hits} из ${CONFIG.goal}`;
+  $('steam').style.width = steam + '%';
+  const low = steam < CONFIG.lowAt;
+  $('steamv').textContent = steam <= 0 ? CONFIG.steamZero : low ? CONFIG.steamLow : CONFIG.steamOk;
+  $('hud').classList.toggle('low', low); $('ladle').classList.toggle('call', low);
+}
+function puff(n, strong) {
+  const [x, y] = at(CONFIG.stove);
+  for (let i = 0; i < n; i++) puffs.push({ x: x + (Math.random() - .5) * 70, y: y - Math.random() * 20,
+    vx: -(Math.random() * (strong ? 60 : 12)), vy: -(30 + Math.random() * (strong ? 150 : 45)),
+    r: 10 + Math.random() * (strong ? 18 : 12), life: 1, d: strong ? .28 : .35, a: strong ? .32 : .24 });
+}
+function draw(dt) {
+  cx.clearRect(0, 0, W, H);
+  for (let i = puffs.length - 1; i >= 0; i--) {
+    const p = puffs[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.r += 14 * dt; p.life -= p.d * dt;
+    if (p.life <= 0) { puffs.splice(i, 1); continue; }
+    const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.35);
+    g.addColorStop(0, `rgba(255,244,228,${p.a * Math.min(1, p.life * 1.6)})`);
+    g.addColorStop(1, 'rgba(255,244,228,0)');
+    cx.fillStyle = g;
+    cx.beginPath(); cx.ellipse(p.x, p.y, p.r * .7, p.r * 1.35, Math.sin(p.y / 40) * .5, 0, 7); cx.fill();
+  }
+  for (let i = leaves.length - 1; i >= 0; i--) {
+    const l = leaves[i];
+    l.x += l.vx * dt; l.y += l.vy * dt; l.vy += 220 * dt; l.r += 4 * dt; l.life -= dt;
+    if (l.life <= 0) { leaves.splice(i, 1); continue; }
+    cx.save(); cx.translate(l.x, l.y); cx.rotate(l.r); cx.globalAlpha = Math.min(1, l.life * 2);
+    cx.fillStyle = '#7ea03a'; cx.strokeStyle = '#33461a'; cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(-9, 0); cx.quadraticCurveTo(0, -8, 10, 0); cx.quadraticCurveTo(0, 8, -9, 0); cx.fill(); cx.stroke(); cx.restore();
+  }
+}
+function loop(now) {
+  const dt = Math.min(.05, (now - prev) / 1000 || 0); prev = now;
+  if ((amb += dt) > .35) { amb = 0; if (steam > 0) puff(1); }
+  if (running) {
+    const before = steam;
+    steam = Math.max(0, steam - CONFIG.steamDrop * dt);
+    if (steam < CONFIG.lowAt && before >= CONFIG.lowAt) toast(CONFIG.low);
+    if (now - lastSpawn > CONFIG.spawnMs) { lastSpawn = now; spawn(); }
+    hud();
+  }
+  if (!done && now - lastProgress > CONFIG.stuckMs) show('skip');
+  draw(dt);
+  requestAnimationFrame(loop);
+}
+
+function startScreen() {
+  $('over').innerHTML = `<section class="abs panel sheet"><h1></h1><p></p><button class="btn" id="go"></button></section>`;
+  $('over').querySelector('h1').textContent = CONFIG.startTitle;
+  $('over').querySelector('p').textContent = CONFIG.startText;
+  $('go').textContent = CONFIG.startCta;
+  $('go').onclick = hint;
+}
+function hint() {
+  if (started) return;
+  started = true;
+  lastProgress = performance.now();
+  $('over').innerHTML = '<div id="catcher"></div>';
+  show('hud'); show('ladle'); hud();
+  const [x, y] = at(CONFIG.hintAt);
+  const ring = document.createElement('div'); ring.className = 'ring';
+  ring.dataset.at = CONFIG.hintAt; place(ring, CONFIG.hintAt);
+  $('over').appendChild(ring);
+  const spot = addSpot(CONFIG.hintAt);
+  spot.style.zIndex = 4;
+  pill(CONFIG.hintSpot, W / 2, y + 92, true);
+  pill(CONFIG.hintLadle, W / 2, H - 110, true);
+  $('catcher').addEventListener('click', go);
+}
+function go() {
+  if (running || done) return;
+  $('over').innerHTML = '';
+  running = true; lastSpawn = lastProgress = performance.now();
+}
+function final() {
+  running = false; done = true;
+  $('game').innerHTML = ''; $('over').innerHTML = '';
+  ['hud', 'ladle', 'toast', 'skip'].forEach(i => show(i, false));
+  $('final').classList.add('show');
+  puff(30, true);
+}
+$('ladle').onclick = () => { if (!running) go(); steam = 100; puff(40, true); toast(CONFIG.puff); hud(); };
+$('skip').onclick = final;
+$('cta').addEventListener('click', () => setTimeout(() => { $('final').classList.remove('show'); show('sent'); }, 300));
+
+resize();
+// iOS Safari can change the viewport height after load without a window resize event
+new ResizeObserver(resize).observe($('stage'));
+startScreen();
+requestAnimationFrame(loop);
+setTimeout(() => textures ||= [11, 97, 233, 571].map(texture), 300);
+</script>
+</body>
+</html>
