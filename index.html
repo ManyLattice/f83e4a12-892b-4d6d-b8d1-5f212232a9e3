@@ -4,22 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Приглашения</title>
+<title>Наши приглашения</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Наши приглашения">
+<meta property="og:description" content="С июля по декабрь">
+<meta property="og:image" content="https://manylattice.github.io/f83e4a12-892b-4d6d-b8d1-5f212232a9e3/covers/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#123436">
 <link rel="icon" href="data:,">
-<style>
-  body { margin: 0; padding: 32px 24px; font: 18px/2 -apple-system, sans-serif; }
-</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<h1>Приглашения</h1>
-<ul>
-  <li><a href="moto-date/">29.07 Мото</a></li>
-  <li><a href="ceramic-date/">03.08 Керамика</a></li>
-  <li><a href="weekend-date/">18.08 Выходные</a></li>
-  <li><a href="restaurant-date/">16.09 Ресторан</a></li>
-  <li><a href="almaty-date/">17.10 Алматы</a></li>
-  <li><a href="knee-gift/">21.10 Подарок для колена</a></li>
-  <li><a href="table-date/">23.11 Ужин при свечах</a></li>
-</ul>
+<div class="backdrop" aria-hidden="true"></div>
+<main class="board">
+<header>
+  <h1>Наши приглашения</h1>
+  <p class="lead">Дорога с июля по декабрь. Нажми на любое</p>
+  <a class="newest" href="#banya-date">К самому новому</a>
+</header>
+<svg class="road" viewBox="0 0 1440 900" aria-hidden="true">
+  <path class="route" d="M192 258 C340 258 380 298 542 298 S750 258 892 258 S1100 298 1242 298 C1440 300 1440 656 1242 656 S1050 616 892 616 S690 656 542 656 S340 616 192 616"/>
+  <path d="M-7 -9L7 0L-7 9" transform="translate(367 278) rotate(7)"/><path d="M-7 -9L7 0L-7 9" transform="translate(717 278) rotate(-7)"/><path d="M-7 -9L7 0L-7 9" transform="translate(1067 278) rotate(7)"/><path d="M-7 -9L7 0L-7 9" transform="translate(1391 477) rotate(90)"/><path d="M-7 -9L7 0L-7 9" transform="translate(1067 636) rotate(187)"/><path d="M-7 -9L7 0L-7 9" transform="translate(717 636) rotate(173)"/><path d="M-7 -9L7 0L-7 9" transform="translate(367 636) rotate(187)"/>
+</svg>
+<ol>
+  <li style="--x:60;--y:138" id="moto-date">
+    <a href="moto-date/">
+      <span class="date">29 июля</span>
+      <span class="ph"><img src="covers/moto.webp" alt="" style="object-position:50% 55%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Вика, поехали</span>
+      <span class="sub">Степь, мотоциклы, суббота</span>
+    </a>
+  </li>
+  <li style="--x:410;--y:178" id="ceramic-date">
+    <a href="ceramic-date/">
+      <span class="date">3 августа</span>
+      <span class="ph"><img src="covers/ceramic.webp" alt="" style="object-position:50% 28%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Завтра в гончарную мастерскую?</span>
+      <span class="sub">Круг, глина и мы</span>
+    </a>
+  </li>
+  <li style="--x:760;--y:138" id="weekend-date">
+    <a href="weekend-date/">
+      <span class="date">18 августа</span>
+      <span class="ph"><img src="covers/weekend.webp" alt="" style="object-position:50% 62%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Вика, эти выходные</span>
+      <span class="sub">Пикник или лошади</span>
+    </a>
+  </li>
+  <li style="--x:1110;--y:178" id="restaurant-date">
+    <a href="restaurant-date/">
+      <span class="date">16 сентября</span>
+      <span class="ph"><img src="covers/restaurant.webp" alt="" style="object-position:50% 70%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Вечер в воскресенье</span>
+      <span class="sub">Свечи, вода и огни города</span>
+    </a>
+  </li>
+  <li style="--x:1110;--y:536" id="almaty-date">
+    <a href="almaty-date/">
+      <span class="date">17 октября</span>
+      <span class="ph"><img src="covers/almaty.webp" alt="" style="object-position:50% 52%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Пристегнись, летим в Алматы</span>
+      <span class="sub">Горы, кони и город огней</span>
+    </a>
+  </li>
+  <li style="--x:760;--y:496" id="knee-gift">
+    <a href="knee-gift/">
+      <span class="date">21 октября</span>
+      <span class="ph"><img src="covers/gift.webp" alt="" style="object-position:50% 70%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Подарок после Алматы</span>
+      <span class="sub">Коробка с бантом ждёт тебя</span>
+    </a>
+  </li>
+  <li style="--x:410;--y:536" id="table-date">
+    <a href="table-date/">
+      <span class="date">23 ноября</span>
+      <span class="ph"><img src="covers/table.webp" alt="" style="object-position:50% 45%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Вика, садись</span>
+      <span class="sub">Стол для двоих уже накрыт</span><span class="tag pc">Лучше с компьютера</span>
+    </a>
+  </li>
+  <li style="--x:60;--y:496" id="banya-date">
+    <a href="banya-date/">
+      <span class="date">3 декабря</span>
+      <span class="ph"><img src="covers/banya.webp" alt="" style="object-position:50% 50%"></span>
+      <span class="go">Открыть</span>
+      <span class="name">Идём париться</span>
+      <span class="sub">Орловские бани</span>
+    </a>
+  </li>
+</ol>
+</main>
+<script src="site.js"></script>
+<script>
+if (CONFIG.banyaLocked) {
+  const li = document.getElementById('banya-date'), a = li.querySelector('a');
+  li.classList.add('locked');
+  a.removeAttribute('href');
+  li.querySelector('.go').textContent = 'Скоро';
+  li.querySelector('.name').textContent = 'Что-то тёплое';
+  li.querySelector('.sub').textContent = 'Скоро открою';
+  a.insertAdjacentHTML('beforeend', '<span class="tag">Скоро</span>');
+  document.querySelector('.newest').href = '#table-date';
+}
+</script>
 </body>
 </html>
