@@ -43,7 +43,7 @@ h1{font-size:34px;line-height:1.08}
 p{font-size:16px;line-height:1.45;color:var(--sub);text-wrap:balance}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:28px;background:var(--accent);color:var(--on);font:800 18px Manrope,sans-serif;text-decoration:none;cursor:pointer}
 
-#hud{z-index:6;left:14px;right:14px;top:12px;padding:12px 16px;display:grid;grid-template-columns:70px 1fr 62px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+#hud{z-index:6;left:14px;right:14px;top:12px;padding:12px 16px;display:grid;grid-template-columns:112px 1fr 98px;gap:10px;align-items:center;font-size:14px;font-weight:700;white-space:nowrap}
 .bar{height:12px;border-radius:6px;background:var(--track);box-shadow:0 0 0 1.5px var(--line);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:6px;background:var(--warm)}
 #steambar i{background:var(--steam)}
@@ -142,21 +142,21 @@ p{font-size:16px;line-height:1.45;color:var(--sub);text-wrap:balance}
 </main>
 <script>
 const CONFIG = {
-  startTitle: "Вика, спинка замёрзла",
+  startTitle: "Вика, погреем спинку?",
   startText: "Прогоняй холод веником и не забывай поддавать пару",
-  startCta: "Греть спинку",
-  hintSpot: "Тапни холодное пятно - хлопнет веник",
-  hintLadle: "Пар тает - поддавай ковшом ↓",
-  warmLabel: "Прогрев",
+  startCta: "Погреем!",
+  hintSpot: "Нажми на пятно, хлопнем веничком",
+  hintLadle: "Пару маловато. Поддай ещё ↓",
+  warmLabel: "Спинка греется",
   steamLabel: "Пар",
   steamOk: "Хватает",
   steamLow: "Мало",
-  steamZero: "Остыл",
+  steamZero: "Пора поддать",
   ladle: "Поддать пару",
   hit: "Хлоп!",
   low: "Пар на исходе, поддай",
   zero: "Без пара холод не уходит",
-  puff: "Ух, хорошо пошла!",
+  puff: "Вот это пар!",
   almost: "Ещё чуть-чуть",
   skip: "Сразу к приглашению",
   finalTitle: "Вика, идём париться",
@@ -171,7 +171,7 @@ const CONFIG = {
   again: "Открыть Telegram",
   telegram: "ManyLattice",
   goal: 14,
-  steamDrop: 7,     // % of steam per second
+  steamDrop: 7,    // % of steam per second
   lowAt: 30,
   maxSpots: 2,
   spawnMs: 1700,
