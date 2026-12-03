@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Наши приглашения</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root { --bg: #123436; --fg: #F7EFE2; --rim: #FFF8EE; --k: 1; --t: 1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: 100%; height: 100vh; height: 100dvh; overflow: hidden; color: var(--fg); font: 600 16px/1.4 Manrope, sans-serif; -webkit-font-smoothing: antialiased; }
+.backdrop { position: fixed; inset: 0; z-index: -1; background: var(--bg); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.left { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; min-width: 0; padding: 40px clamp(24px, 4vw, 56px); text-align: right; container-type: inline-size; }
+.home { position: absolute; top: 40px; left: clamp(16px, 3vw, 40px); padding: 12px 22px; border: 2px solid var(--fg); border-radius: 30px; font-size: 17px; font-weight: 800; white-space: nowrap; }
+.date { white-space: nowrap; font: 400 min(calc(68px * var(--t)), 15cqi)/1.05 "Yeseva One", serif; }
+h1 { margin: 16px 0 12px; font: 400 min(calc(36px * var(--t)), 13cqi)/1.2 "Yeseva One", serif; text-wrap: balance; }
+.sub { font-size: calc(17px * var(--t)); }
+.stage { grid-area: 1 / 2; align-self: center; width: calc(402px * var(--k)); height: calc(714px * var(--k)); overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 10px var(--rim), 0 26px 60px rgba(20, 8, 12, .4); }
+iframe { display: block; width: 402px; height: 714px; border: 0; transform: scale(var(--k)); transform-origin: 0 0; }
+.right { grid-area: 1 / 3; display: flex; align-items: center; gap: 24px; min-width: 0; padding: 40px clamp(24px, 4vw, 56px); }
+.nav { width: calc(150px * var(--t)); min-width: 0; flex-shrink: 1; }
+.nav img { display: block; width: 100%; aspect-ratio: 150 / 266; object-fit: cover; margin-bottom: 16px; border-radius: 10px; box-shadow: 0 0 0 5px var(--rim); }
+.nav small { display: block; font-size: 14px; }
+.nav b { display: block; min-height: 42px; font-size: 16px; font-weight: 800; line-height: 1.3; }
+@media (min-width: 1700px) { :root { --t: 1.3; } }
+@media (max-width: 1200px) { .right { display: none; } }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="left">
+  <a class="home" href="./">Все приглашения</a>
+  <div><p class="date"></p><h1></h1><p class="sub"></p></div>
+</div>
+<div class="stage"><iframe></iframe></div>
+<nav class="right"></nav>
+<script src="site.js"></script>
+<script>
+// folder, date, title, line, cover, field, text, neighbour title
+const LIST = [
+  ['moto-date', '29 июля', 'Вика, поехали', 'Степь, мотоциклы, суббота', 'moto', '#E0B777', '#2B1A0C'],
+  ['ceramic-date', '3 августа', 'Завтра в гончарную мастерскую?', 'Круг, глина и мы', 'ceramic', '#F6C9AC', '#4A2417'],
+  ['weekend-date', '18 августа', 'Вика, эти выходные', 'Пикник или лошади', 'weekend', '#55612C', '#FFF6E0'],
+  ['restaurant-date', '16 сентября', 'Вечер в воскресенье', 'Свечи, вода и огни города', 'restaurant', '#7A3320', '#FFF1E2'],
+  ['almaty-date', '17 октября', 'Пристегнись, летим в Алматы', 'Листай колесом мыши', 'almaty', '#14244A', '#FFF6EA', 'Летим в Алматы'],
+  ['knee-gift', '21 октября', 'Подарок после Алматы', 'Коробка с бантом ждёт тебя', 'gift', '#6F3A57', '#FFF4F0'],
+  ['table-date', '23 ноября', 'Вика, садись', 'Стол для двоих уже накрыт', 'table', '#1B1013', '#F5E6CF'],
+  ['banya-date', '3 декабря', 'Идём париться', 'Орловские бани', 'banya', '#A65A24', '#FFF4E4']
+];
+const slug = new URLSearchParams(location.search).get('p');
+const here = LIST.findIndex(x => x[0] === slug);
+const wide = matchMedia('(min-width: 701px) and (min-height: 500px)');
+
+if (here < 0 || slug === 'table-date') location.replace(here < 0 ? './' : slug + '/');
+else if (!wide.matches) location.replace(slug + '/');
+else show(LIST[here]);
+
+function show([, date, title, line, , bg, fg]) {
+  const $ = s => document.querySelector(s);
+  document.title = title;
+  document.documentElement.style.setProperty('--bg', bg);
+  document.documentElement.style.setProperty('--fg', fg);
+  $('.date').textContent = date;
+  $('h1').textContent = title;
+  $('.sub').textContent = line;
+
+  const sent = x => !(CONFIG.banyaLocked && x[0] === 'banya-date');
+  const link = (x, label) => {
+    if (!x) return;
+    const [s, d, t, , cover, , , short] = x;
+    const a = document.createElement('a');
+    a.className = 'nav';
+    a.href = s === 'table-date' ? s + '/' : 'view.html?p=' + s;
+    a.innerHTML = `<img src="covers/${cover}.webp" alt=""><small>${label}, ${d}</small><b>${short || t}</b>`;
+    $('.right').append(a);
+  };
+  link(LIST.slice(0, here).reverse().find(sent), 'Раньше');
+  link(LIST.slice(here + 1).find(sent), 'Позже');
+
+  const fit = () => {
+    const k = Math.min((innerHeight - 80) / 714, (innerWidth - 360) / 402);
+    document.documentElement.style.setProperty('--k', k);
+  };
+  fit();
+  addEventListener('resize', fit);
+
+  const frame = $('iframe');
+  frame.title = title;
+  frame.addEventListener('load', () => {
+    const base = frame.contentDocument.createElement('base');
+    base.target = '_top';
+    frame.contentDocument.head.append(base);
+    frame.focus();
+  });
+  frame.src = slug + '/';
+
+  // Wheel over the field scrolls the invitation too (Almaty is driven by scroll)
+  addEventListener('wheel', e => frame.contentWindow.scrollBy(0, e.deltaY), { passive: true });
+}
+</script>
+</body>
+</html>
